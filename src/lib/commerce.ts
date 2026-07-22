@@ -1,0 +1,4 @@
+export type Line={unitPrice:number;quantity:number};
+export function calculateSubtotal(lines:Line[]){return lines.reduce((sum,line)=>{if(line.unitPrice<0||!Number.isInteger(line.quantity)||line.quantity<1)throw new Error("Invalid cart line");return sum+line.unitPrice*line.quantity;},0);}
+export function calculateDiscount(subtotal:number,type:"percentage"|"fixed",value:number,maximum?:number){if(subtotal<0||value<0)throw new Error("Invalid discount");const discount=type==="percentage"?subtotal*value/100:Math.min(subtotal,value);return Math.min(discount,maximum??discount);}
+export function calculateOrderTotal(lines:Line[],discount=0,shipping=0,tax=0){const subtotal=calculateSubtotal(lines);if([discount,shipping,tax].some(value=>value<0))throw new Error("Invalid total input");return {subtotal,grandTotal:Math.max(0,subtotal-discount+shipping+tax)};}

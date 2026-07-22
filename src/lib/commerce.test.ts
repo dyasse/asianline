@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import {calculateDiscount,calculateOrderTotal,calculateSubtotal} from "./commerce";
+describe("commerce totals",()=>{it("calculates server-style subtotals",()=>{expect(calculateSubtotal([{unitPrice:329,quantity:2},{unitPrice:189,quantity:1}])).toBe(847)});it("caps percentage coupons",()=>{expect(calculateDiscount(2000,"percentage",10,150)).toBe(150)});it("never allows a negative final total",()=>{expect(calculateOrderTotal([{unitPrice:100,quantity:1}],500).grandTotal).toBe(0)});it("rejects invalid quantities",()=>{expect(()=>calculateSubtotal([{unitPrice:100,quantity:0}])).toThrow("Invalid cart line")})});
