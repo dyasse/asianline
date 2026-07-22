@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Montserrat, Playfair_Display } from "next/font/google";
+import "./globals.css";
+import { SiteFooter } from "@/components/store/site-footer";
+import { SiteHeader } from "@/components/store/site-header";
+import { StoreProvider } from "@/components/store/store-provider";
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+});
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://asianline.vercel.app",
+  ),
+  title: {
+    default: "Asianline — Beauty. Care. Everywhere.",
+    template: "%s | Asianline",
+  },
+  description:
+    "Premium cosmetics, skincare, makeup, fragrance and beauty essentials selected with care.",
+  openGraph: {
+    title: "Asianline",
+    description: "Beauty. Care. Everywhere.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" className={`${montserrat.variable} ${playfair.variable}`}>
+      <body style={{ fontFamily: "var(--font-montserrat),Arial,sans-serif" }}>
+        <StoreProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}
