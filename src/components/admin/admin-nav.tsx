@@ -1,50 +1,27 @@
 import Link from "next/link";
-import {
-  Boxes,
-  LayoutDashboard,
-  Package,
-  ShoppingCart,
-  Users,
-} from "lucide-react";
+import { Boxes, LayoutDashboard, Package, ShoppingCart, Users, Star, TicketPercent, Settings } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 export function AdminNav() {
   return (
-    <aside
-      className="card"
-      style={{
-        padding: 22,
-        height: "fit-content",
-        position: "sticky",
-        top: 140,
-      }}
-    >
-      <div className="serif" style={{ fontSize: 25 }}>
-        Asianline Admin
-      </div>
-      <p className="muted" style={{ fontSize: 12 }}>
-        Commerce command centre
-      </p>
-      <nav style={{ display: "grid", gap: 8, marginTop: 24 }}>
+    <aside className="admin-sidebar">
+      <BrandLogo compact />
+      <p className="muted admin-sidebar-caption">Store management</p>
+      <nav className="admin-nav-list">
         {[
-          [LayoutDashboard, "Overview", "/admin"],
+          [LayoutDashboard, "Dashboard", "/admin"],
           [Boxes, "Products", "/admin/products"],
+          [Package, "Categories", "/admin/products"],
           [ShoppingCart, "Orders", "/admin/orders"],
           [Users, "Customers", "/admin/customers"],
-          [Package, "Inventory", "/admin/products"],
+          [Star, "Reviews", "/admin"],
+          [TicketPercent, "Coupons", "/admin"],
+          [Settings, "Settings", "/admin"],
         ].map(([Icon, label, href]) => {
           const C = Icon as typeof Boxes;
-          return (
-            <Link
-              key={label as string}
-              href={href as string}
-              className="btn btn-outline"
-              style={{ justifyContent: "flex-start" }}
-            >
-              <C size={17} />
-              {label as string}
-            </Link>
-          );
+          return <Link key={label as string} href={href as string}><C size={18} />{label as string}</Link>;
         })}
       </nav>
+      <div className="admin-sidebar-help"><b>Asian Beauty Shop</b><small>Catalog · Orders · Customers</small></div>
     </aside>
   );
 }
