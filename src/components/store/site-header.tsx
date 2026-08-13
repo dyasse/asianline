@@ -3,15 +3,18 @@ import Link from "next/link";
 import { Heart, Menu, Search, ShoppingBag, UserRound } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "./store-provider";
+import { BrandLogo } from "@/components/brand-logo";
 
 const links = [
-  ["Shop", "/shop"],
-  ["New Arrivals", "/shop?sort=newest"],
+  ["New In", "/shop?sort=newest"],
   ["Skincare", "/category/skincare"],
   ["Makeup", "/category/makeup"],
   ["Haircare", "/category/haircare"],
-  ["Fragrance", "/category/fragrance"],
-  ["Offers", "/shop?discount=true"],
+  ["Body Care", "/category/body-care"],
+  ["Tools & Accessories", "/category/beauty-tools"],
+  ["Brands", "/shop"],
+  ["Best Sellers", "/shop?sort=best-selling"],
+  ["Sale", "/shop?discount=true"],
   ["Beauty Guide", "/about"],
 ];
 export function SiteHeader() {
@@ -19,137 +22,26 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div
-        style={{
-          background: "var(--charcoal)",
-          color: "white",
-          fontSize: 12,
-          textAlign: "center",
-          padding: "10px 14px",
-        }}
-      >
-        Complimentary delivery from 600 MAD · Use <b>BEAUTY10</b> for 10% off
-        your first order
+      <div className="announcement-bar">
+        <span>✦ FREE SHIPPING from 600 MAD</span><span>10% OFF your first order · <b>BEAUTY10</b></span><span>Authentic Asian beauty</span>
       </div>
-      <header
-        style={{
-          background: "rgba(255,250,246,.94)",
-          backdropFilter: "blur(18px)",
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
-          borderBottom: "1px solid rgba(43,43,43,.08)",
-        }}
-      >
-        <div
-          className="container"
-          style={{
-            minHeight: 82,
-            display: "flex",
-            alignItems: "center",
-            gap: 24,
-          }}
-        >
-          <button
-            aria-label="Open navigation"
-            onClick={() => setOpen(!open)}
-            className="btn btn-outline"
-            style={{ padding: 10, minHeight: 42, display: "none" }}
-          >
-            <Menu />
-          </button>
-          <Link href="/" aria-label="Asianline homepage">
-            <span
-              className="serif"
-              style={{ fontSize: 31, fontWeight: 700, letterSpacing: "-.04em" }}
-            >
-              Asianline
-            </span>
-            <span
-              style={{
-                display: "block",
-                fontSize: 8,
-                letterSpacing: ".3em",
-                textTransform: "uppercase",
-                textAlign: "center",
-                color: "#a86e7b",
-              }}
-            >
-              Beauty · Care · Everywhere
-            </span>
-          </Link>
-        <form className="site-search" action="/search" style={{ flex: 1, position: "relative" }}>
-            <Search
-              size={18}
-              style={{ position: "absolute", left: 16, top: 15, color: "#756" }}
-            />
-            <input
-              className="input"
-              name="q"
-              aria-label="Search products"
-              placeholder="Search products, brands and categories"
-              style={{ paddingLeft: 44 }}
-            />
+      <header className="site-header">
+        <div className="container header-main">
+          <button aria-label="Open navigation" onClick={() => setOpen(!open)} className="btn btn-outline mobile-menu-button"><Menu /></button>
+          <BrandLogo />
+          <form className="site-search" action="/search">
+            <Search size={18} />
+            <input name="q" aria-label="Search products" placeholder="Search products, brands, categories…" />
           </form>
-          <nav style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Link
-              className="btn btn-outline"
-              aria-label="Account"
-              href="/account"
-              style={{ padding: 12 }}
-            >
-              <UserRound size={20} />
-            </Link>
-            <Link
-              className="btn btn-outline"
-              aria-label={`Wishlist with ${wishlist.length} items`}
-              href="/wishlist"
-              style={{ padding: 12, position: "relative" }}
-            >
-              <Heart size={20} />
-              {wishlist.length > 0 && (
-                <b
-                  style={{
-                    position: "absolute",
-                    top: -5,
-                    right: -4,
-                    background: "var(--blush)",
-                    width: 19,
-                    height: 19,
-                    borderRadius: 10,
-                    fontSize: 11,
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
-                  {wishlist.length}
-                </b>
-              )}
-            </Link>
-            <Link className="btn btn-primary" href="/cart">
-              <ShoppingBag size={18} />
-              <span>{cartCount}</span>
-            </Link>
+          <nav className="header-actions">
+            <Link className="header-icon" aria-label="Wishlist" href="/wishlist"><Heart size={21} />{wishlist.length > 0 && <b>{wishlist.length}</b>}<small>Wishlist</small></Link>
+            <Link className="header-icon" aria-label="Account" href="/account"><UserRound size={21} /><small>Account</small></Link>
+            <Link className="header-icon" aria-label="Cart" href="/cart"><ShoppingBag size={21} />{cartCount > 0 && <b>{cartCount}</b>}<small>Cart</small></Link>
           </nav>
         </div>
-        <div
-          className="container"
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: 26,
-            padding: "0 0 15px",
-            fontSize: 13,
-            fontWeight: 650,
-            overflowX: "auto",
-          }}
-        >
-          {links.map(([label, href]) => (
-            <Link key={label} href={href}>
-              {label}
-            </Link>
-          ))}
-        </div>
+        <nav className={`container category-nav ${open ? "category-nav-open" : ""}`}>
+          {links.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+        </nav>
       </header>
     </>
   );
