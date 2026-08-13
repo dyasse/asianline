@@ -1,5 +1,45 @@
-import Link from "next/link";
-import { DollarSign, Package, ShoppingCart, TrendingUp, Users, AlertTriangle, Plus } from "lucide-react";
+import { DollarSign, Package, ShoppingCart, TrendingUp, Users } from "lucide-react";
 import { products, money } from "@/lib/data/seed";
-const orders=[{id:"ASB-1048",customer:"Sara El Amrani",total:879,status:"Processing"},{id:"ASB-1047",customer:"Nadia Benali",total:549,status:"Shipped"},{id:"ASB-1046",customer:"Lina Idrissi",total:1198,status:"Confirmed"}];
-export default function AdminDashboard(){const lowStock=products.filter(p=>p.stock<=12);return <><div className="admin-page-heading"><div><div className="eyebrow">Overview</div><h1 className="section-title admin-title">Welcome back, Admin</h1><p className="muted">Here’s what’s happening with Asian Beauty Shop today.</p></div><Link href="/admin/products" className="btn btn-primary"><Plus size={17}/>Add product</Link></div><div className="admin-metrics" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:14}}>{[[DollarSign,"Revenue","42,890 MAD","+12.4%"],[ShoppingCart,"Orders","184","+8.2%"],[Users,"Customers","1,248","+18.7%"],[Package,"Products",String(products.length),`${lowStock.length} low stock`]].map(([Icon,label,value,trend])=>{const C=Icon as typeof DollarSign;return <article className="card" key={label as string} style={{padding:20}}><span style={{width:42,height:42,borderRadius:14,background:"var(--pale-pink)",display:"grid",placeItems:"center"}}><C size={20} color="var(--berry)"/></span><small className="muted" style={{display:"block",margin:"12px 0 4px"}}>{label as string}</small><b style={{fontSize:24}}>{value as string}</b><small style={{display:"block",color:"#628264",marginTop:8}}><TrendingUp size={13} style={{display:"inline"}}/> {trend as string}</small></article>})}</div><div className="split-grid" style={{display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:18,marginTop:18}}><div className="card" style={{padding:24}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h2 className="serif" style={{fontSize:26}}>Recent orders</h2><Link href="/admin/orders" style={{fontSize:12,color:"var(--berry)"}}>View all orders</Link></div><table style={{width:"100%",borderCollapse:"collapse",fontSize:12}}><thead><tr style={{textAlign:"left",color:"var(--muted)"}}><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>{orders.map(o=><tr key={o.id} style={{borderTop:"1px solid #f0e2e6"}}><td style={{padding:"15px 0"}}><b>{o.id}</b></td><td>{o.customer}</td><td>{money(o.total)}</td><td><span className="stock-pill" style={{background:"var(--pale-pink)",color:"var(--berry)"}}>{o.status}</span></td></tr>)}</tbody></table></div><div className="card" style={{padding:24}}><div style={{display:"flex",alignItems:"center",gap:9}}><AlertTriangle size={19} color="var(--berry)"/><h2 className="serif" style={{fontSize:26,margin:"12px 0"}}>Low stock alerts</h2></div>{lowStock.map(p=><p key={p.id} style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #f0e2e6",paddingBottom:12}}><span>{p.name}</span><b style={{color:"#b55237"}}>{p.stock}</b></p>)}<Link className="btn btn-outline" href="/admin/products" style={{width:"100%",marginTop:8}}>Manage products</Link></div></div></>}
+
+const orders = [
+  { id: "ABS-1048", customer: "Sara El Amrani", total: 879, status: "Processing" },
+  { id: "ABS-1047", customer: "Nadia Benali", total: 549, status: "Shipped" },
+  { id: "ABS-1046", customer: "Lina Idrissi", total: 1198, status: "Confirmed" },
+];
+
+export default function AdminDashboard() {
+  return (
+    <>
+      <div className="eyebrow">Store overview</div>
+      <h1 className="section-title" style={{ fontSize: 42, margin: "8px 0 24px" }}>Welcome back, Asian Beauty Shop</h1>
+      <div className="admin-metrics" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14 }}>
+        {[
+          [DollarSign, "Revenue", "42,890 MAD", "+12.4%"],
+          [ShoppingCart, "Orders", "184", "+8.2%"],
+          [Users, "Customers", "1,248", "+18.7%"],
+          [Package, "Products", String(products.length), "Catalog ready"],
+        ].map(([Icon, label, value, trend]) => {
+          const C = Icon as typeof DollarSign;
+          return (
+            <article className="admin-panel" key={label as string} style={{ padding: 20 }}>
+              <div style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 14, background: "var(--rose)", color: "var(--plum)" }}><C size={20} /></div>
+              <small className="muted" style={{ display: "block", margin: "12px 0 4px" }}>{label as string}</small>
+              <b style={{ fontSize: 23 }}>{value as string}</b>
+              <small style={{ display: "block", color: "#628264", marginTop: 8 }}><TrendingUp size={13} style={{ display: "inline" }} /> {trend as string}</small>
+            </article>
+          );
+        })}
+      </div>
+      <div className="split-grid" style={{ display: "grid", gridTemplateColumns: "1.15fr .85fr", gap: 18, marginTop: 18 }}>
+        <div className="admin-panel" style={{ padding: 24 }}>
+          <h2 className="serif" style={{ fontSize: 26, marginTop: 0 }}>Recent orders</h2>
+          <div className="table-wrap"><table style={{ width: "100%", borderCollapse: "collapse" }}><thead><tr style={{ textAlign: "left" }}><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>{orders.map((o) => <tr key={o.id} style={{ borderTop: "1px solid #f0e2e7" }}><td style={{ padding: "14px 0" }}><b>{o.id}</b></td><td>{o.customer}</td><td>{money(o.total)}</td><td><span className="status-pill" style={{ background: "var(--rose)", color: "var(--plum-dark)" }}>{o.status}</span></td></tr>)}</tbody></table></div>
+        </div>
+        <div className="admin-panel" style={{ padding: 24 }}>
+          <h2 className="serif" style={{ fontSize: 26, marginTop: 0 }}>Stock watch</h2>
+          {products.slice().sort((a,b)=>a.stock-b.stock).slice(0,5).map((p) => <p key={p.id} style={{ display: "flex", justifyContent: "space-between", gap: 14, borderBottom: "1px solid #f0e2e7", paddingBottom: 12 }}><span>{p.name}</span><b style={{ color: p.stock <= 10 ? "#b45737" : "var(--plum)" }}>{p.stock}</b></p>)}
+        </div>
+      </div>
+    </>
+  );
+}

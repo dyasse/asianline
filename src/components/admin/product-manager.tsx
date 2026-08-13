@@ -1,148 +1,73 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
-import type { Product } from "@/lib/types";
-import { money } from "@/lib/data/seed";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { money, products } from "@/lib/data/seed";
 
-type ProductDraft = Omit<Product, "id" | "rating" | "reviews"> & { id?: string };
-
-const emptyDraft: ProductDraft = {
-  slug: "",
-  name: "",
-  brand: "",
-  category: "skincare",
-  description: "",
-  price: 0,
-  stock: 0,
-  image: "",
-  featured: false,
+type DraftProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  brand: string;
+  category: string;
+  price: number;
+  stock: number;
+  image?: string;
+  description?: string;
+  createdAt: string;
 };
 
-export function ProductManager({ initialProducts }: { initialProducts: Product[] }) {
-  const [items, setItems] = useState(initialProducts);
-  const [query, setQuery] = useState("");
-  const [draft, setDraft] = useState<ProductDraft | null>(null);
+const STORAGE_KEY = "asian-beauty-shop-draft-products";
 
-  const filtered = useMemo(
-    () =>
-      items.filter((p) =>
-        `${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(query.toLowerCase()),
-      ),
-    [items, query],
-  );
+export function ProductManager() {
+  const [drafts, setDrafts] = useState<DraftProduct[]>([]);
 
-  function edit(product: Product) {
-    setDraft({ ...product });
-  }
+  useEffect(() => {
+    try {
+      const value = localStorage.getItem(STORAGE_KEY);
+      if (value) setDrafts(JSON.parse(value));
+    } catch {}
+  }, []);
 
-  function remove(id: string) {
-    if (!window.confirm("Delete this product from the current catalog preview?")) return;
-    setItems((current) => current.filter((p) => p.id !== id));
-  }
-
-  function save(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!draft) return;
-    const id = draft.id ?? crypto.randomUUID();
-    const normalized: Product = {
-      ...draft,
-      id,
-      slug:
-        draft.slug ||
-        draft.name
-          .toLowerCase()
-          .trim()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, ""),
-      rating: draft.id ? items.find((p) => p.id === draft.id)?.rating ?? 0 : 0,
-      reviews: draft.id ? items.find((p) => p.id === draft.id)?.reviews ?? 0 : 0,
-    };
-    setItems((current) =>
-      draft.id ? current.map((p) => (p.id === draft.id ? normalized : p)) : [normalized, ...current],
-    );
-    setDraft(null);
+  function removeDraft(id: string) {
+    const next = drafts.filter((item) => item.id !== id);
+    setDrafts(next);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   }
 
   return (
     <>
-      <div className="admin-toolbar">
-        <div className="admin-search">
-          <Search size={17} />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products, brands, categories…"
-            aria-label="Search products"
-          />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 18, flexWrap: "wrap" }}>
+        <div>
+          <div className="eyebrow">Catalog management</div>
+          <h1 className="section-title" style={{ fontSize: 42, margin: "8px 0" }}>Products</h1>
+          <p className="muted" style={{ marginTop: 0 }}>Prepare your catalog here. Drafts are kept in this browser until the live Supabase catalog is connected.</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setDraft({ ...emptyDraft })}>
-          <Plus size={17} /> Add product
-        </button>
+        <Link className="btn admin-primary" href="/admin/products/new">+ Add product</Link>
       </div>
 
-      <div className="card admin-table-card">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Brand</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((p) => (
-              <tr key={p.id}>
-                <td>
-                  <div className="admin-product-cell">
-                    <div className="admin-product-thumb" style={{ backgroundImage: `url(${p.image})` }} />
-                    <div><b>{p.name}</b><small>{p.slug}</small></div>
-                  </div>
-                </td>
-                <td>{p.brand}</td>
-                <td style={{ textTransform: "capitalize" }}>{p.category.replaceAll("-", " ")}</td>
-                <td><b>{money(p.price)}</b></td>
-                <td>{p.stock}</td>
-                <td><span className={`stock-pill ${p.stock <= 10 ? "stock-low" : "stock-ok"}`}>{p.stock <= 10 ? "Low stock" : "In stock"}</span></td>
-                <td>
-                  <div className="admin-actions">
-                    <button aria-label={`Edit ${p.name}`} onClick={() => edit(p)}><Pencil size={16} /></button>
-                    <button aria-label={`Delete ${p.name}`} onClick={() => remove(p.id)}><Trash2 size={16} /></button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!filtered.length && <div className="admin-empty">No products match this search.</div>}
-      </div>
-
-      {draft && (
-        <div className="admin-modal-backdrop" role="presentation" onMouseDown={() => setDraft(null)}>
-          <form className="admin-product-modal card" onSubmit={save} onMouseDown={(e) => e.stopPropagation()}>
-            <div className="admin-modal-title">
-              <div><div className="eyebrow">Catalog editor</div><h2 className="serif">{draft.id ? "Edit product" : "Add a product"}</h2></div>
-              <button type="button" aria-label="Close" className="admin-close" onClick={() => setDraft(null)}><X /></button>
-            </div>
-            <div className="form-grid admin-form-grid">
-              <label>Product name<input className="input" required value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
-              <label>Brand<input className="input" required value={draft.brand} onChange={(e) => setDraft({ ...draft, brand: e.target.value })} /></label>
-              <label>Category<select className="input" value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })}><option value="skincare">Skincare</option><option value="makeup">Makeup</option><option value="haircare">Haircare</option><option value="body-care">Body care</option><option value="beauty-tools">Beauty tools</option><option value="fragrance">Fragrance</option></select></label>
-              <label>Slug<input className="input" placeholder="auto-generated if empty" value={draft.slug} onChange={(e) => setDraft({ ...draft, slug: e.target.value })} /></label>
-              <label>Price (MAD)<input className="input" required min="0" type="number" value={draft.price} onChange={(e) => setDraft({ ...draft, price: Number(e.target.value) })} /></label>
-              <label>Stock<input className="input" required min="0" type="number" value={draft.stock} onChange={(e) => setDraft({ ...draft, stock: Number(e.target.value) })} /></label>
-              <label className="admin-full">Image URL<input className="input" required type="url" value={draft.image} onChange={(e) => setDraft({ ...draft, image: e.target.value })} /></label>
-              <label className="admin-full">Description<textarea className="input admin-textarea" required value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></label>
-            </div>
-            <p className="admin-note">Stage 1 editor: changes are visible immediately in this dashboard session. Permanent publishing will be connected to the Supabase catalog in the next stage.</p>
-            <div className="admin-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setDraft(null)}>Cancel</button><button className="btn btn-primary">Save product</button></div>
-          </form>
+      {drafts.length > 0 && (
+        <div className="admin-panel" style={{ padding: 20, margin: "18px 0" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
+            <div><b>Draft catalog</b><small className="muted" style={{ display: "block", marginTop: 4 }}>{drafts.length} product{drafts.length === 1 ? "" : "s"} prepared for publishing</small></div>
+            <span className="status-pill" style={{ background: "var(--rose)", color: "var(--plum)" }}>Stage 1</span>
+          </div>
+          <div className="table-wrap" style={{ marginTop: 14 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead><tr style={{ textAlign: "left" }}><th>Product</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+              <tbody>{drafts.map((p) => <tr key={p.id} style={{ borderTop: "1px solid #f0e2e7" }}><td style={{ padding: "14px 0" }}><b>{p.name}</b><small className="muted" style={{ display: "block" }}>{p.slug}</small></td><td>{p.brand}</td><td>{p.category}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><button className="btn btn-outline" onClick={() => removeDraft(p.id)}>Delete draft</button></td></tr>)}</tbody>
+            </table>
+          </div>
         </div>
       )}
+
+      <div className="admin-panel" style={{ padding: 20 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", marginBottom: 12 }}>
+          <div><b>Current preview catalog</b><small className="muted" style={{ display: "block", marginTop: 4 }}>Demo products currently visible in the storefront preview</small></div>
+          <span className="status-pill status-ok">{products.length} products</span>
+        </div>
+        <div className="table-wrap"><table style={{ width: "100%", borderCollapse: "collapse" }}><thead><tr style={{ textAlign: "left" }}><th>Product</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody>{products.map((p) => <tr key={p.id} style={{ borderTop: "1px solid #f0e2e7" }}><td style={{ padding: "16px 0" }}><b>{p.name}</b><small className="muted" style={{ display: "block" }}>ABS-{p.id.padStart(4, "0")}</small></td><td>{p.brand}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><span className={`status-pill ${p.stock <= 10 ? "status-low" : "status-ok"}`}>{p.stock <= 10 ? "Low stock" : "Active"}</span></td><td><Link className="btn btn-outline" href={`/product/${p.slug}`}>View</Link></td></tr>)}</tbody></table></div>
+      </div>
     </>
   );
 }
