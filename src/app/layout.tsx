@@ -5,37 +5,24 @@ import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 import { StoreProvider } from "@/components/store/store-provider";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-});
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://asianline.vercel.app",
-  ),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://asianline.vercel.app"),
   title: {
-    default: "Asianline — Beauty. Care. Everywhere.",
-    template: "%s | Asianline",
+    default: "Asian Beauty Shop — Korean & Asian Beauty",
+    template: "%s | Asian Beauty Shop",
   },
-  description:
-    "Premium cosmetics, skincare, makeup, fragrance and beauty essentials selected with care.",
+  description: "Authentic Korean and Asian skincare, makeup, haircare and beauty essentials selected with care.",
   openGraph: {
-    title: "Asianline",
-    description: "Beauty. Care. Everywhere.",
+    title: "Asian Beauty Shop",
+    description: "Korean & Asian beauty, curated with care.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${montserrat.variable} ${playfair.variable}`}>
       <body style={{ fontFamily: "var(--font-montserrat),Arial,sans-serif" }}>
