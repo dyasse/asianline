@@ -13,7 +13,7 @@ const links = [
   ["Body Care", "/category/body-care"],
   ["Tools & Accessories", "/category/beauty-tools"],
   ["Brands", "/shop"],
-  ["Best Sellers", "/shop?sort=best-selling"],
+  ["Featured", "/shop"],
   ["Sale", "/shop?discount=true"],
 ];
 

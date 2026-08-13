@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import { categories } from "@/lib/data/seed";
 
 const STORAGE_KEY = "asian-beauty-shop-draft-products";
 const slugify = (value: string) => value.toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -43,7 +44,7 @@ export default function NewProductPage() {
           <label><b>Brand</b><input className="input" required name="brand" placeholder="e.g. Anua" style={{ marginTop: 7 }} /></label>
         </div>
         <div className="form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
-          <label><b>Category</b><select className="input" name="category" style={{ marginTop: 7 }}><option value="skincare">Skincare</option><option value="makeup">Makeup</option><option value="haircare">Haircare</option><option value="body-care">Body Care</option><option value="beauty-tools">Beauty Tools</option><option value="fragrance">Fragrance</option></select></label>
+          <label><b>Category</b><select className="input" name="category" style={{ marginTop: 7 }}>{categories.map((category) => <option key={category.slug} value={category.slug}>{category.name}</option>)}</select></label>
           <label><b>Price (MAD)</b><input className="input" required min="0" step="0.01" type="number" name="price" placeholder="249" style={{ marginTop: 7 }} /></label>
           <label><b>Stock</b><input className="input" required min="0" step="1" type="number" name="stock" placeholder="20" style={{ marginTop: 7 }} /></label>
         </div>

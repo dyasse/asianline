@@ -18,6 +18,7 @@ type DraftProduct = {
 };
 
 const STORAGE_KEY = "asian-beauty-shop-draft-products";
+const LOW_STOCK_THRESHOLD = 12;
 
 export function ProductManager() {
   const [drafts, setDrafts] = useState<DraftProduct[]>([]);
@@ -66,7 +67,7 @@ export function ProductManager() {
           <div><b>Current preview catalog</b><small className="muted" style={{ display: "block", marginTop: 4 }}>Demo products currently visible in the storefront preview</small></div>
           <span className="status-pill status-ok">{products.length} products</span>
         </div>
-        <div className="table-wrap"><table style={{ width: "100%", borderCollapse: "collapse" }}><thead><tr style={{ textAlign: "left" }}><th>Product</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody>{products.map((p) => <tr key={p.id} style={{ borderTop: "1px solid #f0e2e7" }}><td style={{ padding: "16px 0" }}><b>{p.name}</b><small className="muted" style={{ display: "block" }}>ABS-{p.id.padStart(4, "0")}</small></td><td>{p.brand}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><span className={`status-pill ${p.stock <= 10 ? "status-low" : "status-ok"}`}>{p.stock <= 10 ? "Low stock" : "Active"}</span></td><td><Link className="btn btn-outline" href={`/product/${p.slug}`}>View</Link></td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table style={{ width: "100%", borderCollapse: "collapse" }}><thead><tr style={{ textAlign: "left" }}><th>Product</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody>{products.map((p) => <tr key={p.id} style={{ borderTop: "1px solid #f0e2e7" }}><td style={{ padding: "16px 0" }}><b>{p.name}</b><small className="muted" style={{ display: "block" }}>ABS-{p.id.padStart(4, "0")}</small></td><td>{p.brand}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><span className={`status-pill ${p.stock <= LOW_STOCK_THRESHOLD ? "status-low" : "status-ok"}`}>{p.stock <= LOW_STOCK_THRESHOLD ? "Low stock" : "Active"}</span></td><td><Link className="btn btn-outline" href={`/product/${p.slug}`}>View</Link></td></tr>)}</tbody></table></div>
       </div>
     </>
   );

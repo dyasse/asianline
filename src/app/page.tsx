@@ -18,8 +18,8 @@ export default function Home() {
               Discover authentic Korean and Asian skincare, makeup and beauty essentials selected for simple routines and beautiful everyday results.
             </p>
             <div style={{ display: "flex", gap: 12, marginTop: 30, flexWrap: "wrap" }}>
-              <Link className="btn btn-primary" href="/shop">Shop best sellers <ArrowRight size={17} /></Link>
-              <Link className="btn btn-outline" href="/shop?sort=newest">Discover new arrivals</Link>
+              <Link className="btn btn-primary" href="/shop">Shop the collection <ArrowRight size={17} /></Link>
+              <Link className="btn btn-outline" href="/shop">Discover featured beauty</Link>
             </div>
             <div style={{ display: "flex", gap: 32, marginTop: 42, flexWrap: "wrap" }}>
               <span><b style={{ fontSize: 22, color: "var(--plum)" }}>100%</b><small className="muted" style={{ display: "block" }}>Authenticity focus</small></span>
@@ -51,7 +51,7 @@ export default function Home() {
 
       <section className="section" style={{ background: "#fff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 34 }}><div className="eyebrow">Featured beauty</div><h2 className="section-title" style={{ margin: "8px 0" }}>Products worth discovering</h2><p className="muted">Start with the preview catalog now, then replace it with your real Korean beauty inventory from the dashboard.</p></div>
+          <div style={{ textAlign: "center", marginBottom: 34 }}><div className="eyebrow">Featured beauty</div><h2 className="section-title" style={{ margin: "8px 0" }}>Products worth discovering</h2><p className="muted">A curated edit of skincare, makeup and beauty essentials for an easy, elevated routine.</p></div>
           <ProductGrid items={products.slice(0, 4)} />
           <div style={{ textAlign: "center", marginTop: 32 }}><Link href="/shop" className="btn btn-primary">Explore all products</Link></div>
         </div>
