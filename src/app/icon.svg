@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#2B2B2B"/>
-  <path d="M18 47 30.2 16h4.2L47 47h-7.1l-2.5-7H27l-2.4 7H18Zm11-13h6.4l-3.2-9.5L29 34Z" fill="#F6DDE2"/>
-  <circle cx="48" cy="15" r="5" fill="#D4AF37"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="p" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#4b0b3f"/><stop offset="1" stop-color="#8f286b"/></linearGradient><linearGradient id="r" x1="0" x2="1"><stop stop-color="#ffd7e1"/><stop offset="1" stop-color="#e986aa"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#fff7f8"/><path d="M9 50 28 11h5l18 39h-8l-5-12H21l-5 12H9Zm15-19h11l-5.5-13L24 31Z" fill="url(#p)"/><path d="M14 47c10-12 20-15 31-9 4 2 7 2 11-1-6 8-14 10-22 6-7-3-13-2-20 4Z" fill="#a53b7d"/><path d="M42 28c1-8 5-13 11-16 0 7-2 12-7 16 5-4 10-5 15-4-3 6-8 9-14 9 4 0 8 2 11 5-5 3-10 3-15 0-4-3-4-6-1-10Z" fill="url(#r)"/><circle cx="43" cy="20" r="2.6" fill="#ef9db8"/></svg>
